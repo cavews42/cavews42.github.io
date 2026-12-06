@@ -25,21 +25,21 @@
 <meta name="twitter:card" content="summary_large_image">
 <style>
 /* 글자가 구조를 만든다: 큰 숫자, 얇은 줄, 각진 버튼.
-   색 덩어리는 맨 아래 오픈채팅 하나뿐. 둥근 상자는 쓰지 않는다. */
+   색은 막히는 곳의 표지판과 마지막 초록 버튼에만. 모서리는 6px로 통일. */
 @font-face{font-family:"Jua";src:url("../fonts/jua-subset.woff2?v=1206") format("woff2");font-display:swap}
 @font-face{font-family:"Gowun Dodum";src:url("../fonts/gowun-dodum-subset.woff2?v=1206") format("woff2");font-display:swap}
 :root{
   --ground:#F4F8F1;--surface:#FFFFFF;--ink:#17301F;--muted:#4D6455;--line:#D5E2D7;
-  --grass:#2A7F3F;--grass-deep:#216A33;--on-grass:#FBF7E6;--sun:#FFD45C;--mark:#FFE08A;--sky:#DCEFF8;
+  --grass:#2A7F3F;--grass-deep:#216A33;--on-grass:#FBF7E6;--sun:#FFD45C;--mark:#FFE08A;--sky:#DCEFF8;--warn-bg:#FFF4D1;--warn-line:#EBC65A;--warn-ink:#6B4B00;--warn-head:#F6DD8E;
   --display:"Jua","Gowun Dodum","Apple SD Gothic Neo","Noto Sans KR",sans-serif;
   --body:"Gowun Dodum","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
   --ground:#0F1914;--surface:#15241C;--ink:#E5EFE7;--muted:#A3B8A9;--line:#26392D;
-  --grass:#2E7A45;--grass-deep:#245F36;--on-grass:#F6F2DE;--sun:#F1E3A4;--mark:#5C4A12;--sky:#18304A;color-scheme:dark}}
+  --grass:#2E7A45;--grass-deep:#245F36;--on-grass:#F6F2DE;--sun:#F1E3A4;--mark:#5C4A12;--sky:#18304A;--warn-bg:#2B2410;--warn-line:#6B5517;--warn-ink:#F1D77A;--warn-head:#463812;color-scheme:dark}}
 :root[data-theme="dark"]{
   --ground:#0F1914;--surface:#15241C;--ink:#E5EFE7;--muted:#A3B8A9;--line:#26392D;
-  --grass:#2E7A45;--grass-deep:#245F36;--on-grass:#F6F2DE;--sun:#F1E3A4;--mark:#5C4A12;--sky:#18304A;color-scheme:dark}
+  --grass:#2E7A45;--grass-deep:#245F36;--on-grass:#F6F2DE;--sun:#F1E3A4;--mark:#5C4A12;--sky:#18304A;--warn-bg:#2B2410;--warn-line:#6B5517;--warn-ink:#F1D77A;--warn-head:#463812;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--ground);color:var(--ink);font:17px/1.6 var(--body);word-break:keep-all;overflow-wrap:anywhere}
 h1,h2{font-family:var(--display);font-weight:400;margin:0;line-height:1.2;text-wrap:balance}
@@ -56,6 +56,7 @@ a{color:inherit}
 .top .wrap{padding-top:28px;padding-bottom:26px}
 .who{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted)}
 .who svg{width:30px;height:30px;border-radius:8px;flex:none}
+.who .nb{white-space:nowrap}
 .ico .bg{fill:var(--sky)}.ico .sun{fill:var(--sun)}.ico .land{fill:var(--grass)}
 .top h1{font-size:clamp(38px,11vw,52px);line-height:1.08;margin-top:30px}
 </style>
@@ -63,7 +64,7 @@ a{color:inherit}
   <div class="wrap">
     <p class="who">
       <svg class="ico" viewBox="0 0 1024 1024" aria-hidden="true"><rect class="bg" width="1024" height="1024"/><circle class="sun" cx="512" cy="690" r="270"/><g class="land"><path d="M346 820 L346 420 C346 360 330 310 304 272 C364 300 466 352 466 440 L466 820 Z"/><path d="M678 820 L678 400 C678 340 694 286 722 246 C662 278 558 334 558 420 L558 820 Z"/><path d="M-10 1034 L-10 800 C160 712 864 712 1034 800 L1034 1034 Z"/></g></svg>
-      <span>스크롤 멈춰, 릴스랑 쇼츠를 가려주는 앱</span>
+      <span>스크롤 멈춰, 릴스랑 쇼츠만 <span class="nb">골라 막아주는 앱</span></span>
     </p>
     <h1>3분이면<br>설치돼요</h1>
   </div>
@@ -90,7 +91,7 @@ a{color:inherit}
         <span class="n" aria-hidden="true">1</span>
         <div>
           <h2>플레이스토어 계정 확인</h2>
-          <p>Play 스토어 오른쪽 위 <span class="nb">Gmail 확인</span><br>2번과 3번을 동일한 <span class="nb">계정으로 진행</span></p>
+          <p>Play 스토어 오른쪽 위 <span class="nb">Gmail 확인 후</span><br>2번과 3번을 동일한 <span class="nb">계정으로 진행</span></p>
         </div>
         <button class="shot" type="button" data-full="img/step1-account.jpg" aria-label="1번 화면 크게 보기"><img src="img/step1-account.jpg" alt="Play 스토어 앱 오른쪽 위 프로필 동그라미에 표시한 화면" width="420" height="420"></button>
       </li>
@@ -121,46 +122,56 @@ a{color:inherit}
     </ol>
 
 <style>
-.help{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:14px;align-items:start;padding:24px 0 34px;scroll-margin-top:16px}
-.help h2{font-size:22px;display:inline;background:linear-gradient(transparent 58%,var(--mark) 58%);padding:0 3px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.help ul{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px;color:var(--muted)}
-.help li{padding-left:16px;position:relative}
-.help li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:2px;background:var(--muted)}
+.sign{margin:28px 0 30px;scroll-margin-top:16px}
+.sign-head{display:flex;align-items:center;gap:10px;background:var(--warn-head);color:var(--warn-ink);border:1.5px solid var(--warn-line);border-bottom:0;border-radius:6px 6px 0 0;padding:10px 14px}
+.sign-head svg{flex:none;width:22px;height:20px}
+.sign h2{font-size:21px}
+.sign-body{display:flex;gap:14px;align-items:flex-start;background:var(--warn-bg);border:1.5px solid var(--warn-line);border-top:0;border-radius:0 0 6px 6px;padding:14px}
+.sign .shot{width:72px;height:72px}
+.sign ul{margin:0;padding:0;list-style:none;display:grid;gap:5px;font-size:15px}
+.sign li{padding-left:14px;position:relative}
+.sign li::before{content:"";position:absolute;left:0;top:.72em;width:6px;height:2px;background:var(--warn-ink)}
+.talk{display:flex;gap:10px;align-items:flex-end}
+.talk .ico{flex:none;width:40px;height:40px;border-radius:10px}
+.bubble{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:12px 12px 12px 3px;padding:13px 16px 14px}
+.bubble h2{font-size:20px}
+.bubble p{margin-top:5px;font-size:15px;color:var(--muted)}
+.chat-go{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:14px;border-radius:6px;background:var(--grass);color:var(--on-grass);text-decoration:none;font:19px/1 var(--display);transition:background .15s}
+.chat-go:hover{background:var(--grass-deep)}
+.chat small{display:block;margin-top:10px;font-size:13px;color:var(--muted);text-align:center}
+main .wrap{padding-bottom:34px}
 </style>
-    <section class="help" id="troubleshoot" aria-labelledby="help-title">
-      <div>
+    <section class="sign" id="troubleshoot" aria-labelledby="help-title">
+      <div class="sign-head">
+        <svg viewBox="0 0 22 20" aria-hidden="true"><path d="M11 2 L20 18 H2 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M11 8 V12 M11 14.8 V14.9" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
         <h2 id="help-title">이 화면이 떴나요?</h2>
+      </div>
+      <div class="sign-body">
+        <button class="shot" type="button" data-full="img/not-available.jpg" aria-label="App not available 화면 크게 보기"><img src="img/not-available.jpg" alt="App not available 화면" width="420" height="420" loading="lazy"></button>
         <ul>
           <li>2, 3번과 Play 스토어가 <span class="nb">같은 Gmail인지</span></li>
           <li>3번 파란 버튼을 눌렀는지</li>
           <li>방금 눌렀다면 몇 분 뒤 <span class="nb">다시 열기</span></li>
         </ul>
       </div>
-      <button class="shot" type="button" data-full="img/not-available.jpg" aria-label="App not available 화면 크게 보기"><img src="img/not-available.jpg" alt="App not available 화면" width="420" height="420" loading="lazy"></button>
+    </section>
+
+    <section class="chat" aria-labelledby="chat-title">
+      <div class="talk">
+        <svg class="ico" viewBox="0 0 1024 1024" aria-hidden="true"><rect class="bg" width="1024" height="1024"/><circle class="sun" cx="512" cy="690" r="270"/><g class="land"><path d="M346 820 L346 420 C346 360 330 310 304 272 C364 300 466 352 466 440 L466 820 Z"/><path d="M678 820 L678 400 C678 340 694 286 722 246 C662 278 558 334 558 420 L558 820 Z"/><path d="M-10 1034 L-10 800 C160 712 864 712 1034 800 L1034 1034 Z"/></g></svg>
+        <div class="bubble">
+          <h2 id="chat-title">설치했으면 평생 이용 코드 받아가세요</h2>
+          <p>막히면 바로 도와드려요. 숏폼 대신 산책 인증 챌린지도 같이 해요.</p>
+        </div>
+      </div>
+      <a class="chat-go" href="https://open.kakao.com/o/gMOJiPZi" target="_blank" rel="noopener">오픈채팅 들어가기</a>
+      <small>답장은 보통 몇 시간 안에 와요.<br>Gmail은 방장 1:1로만 보내 주세요.</small>
     </section>
   </div>
 </main>
 
 <style>
-.chat{background:var(--grass);color:var(--on-grass)}
-.chat .wrap{padding-top:30px;padding-bottom:32px}
-.chat h2{font-size:clamp(24px,6.6vw,28px);line-height:1.25}
-.chat p{margin-top:8px;font-size:15px;opacity:.88}
-.chat-go{display:flex;align-items:center;justify-content:center;min-height:54px;margin-top:20px;border-radius:6px;background:var(--on-grass);color:var(--grass-deep);text-decoration:none;font:19px/1 var(--display);transition:opacity .15s}
-.chat-go:hover{opacity:.9}
-.chat small{display:block;margin-top:12px;font-size:13px;opacity:.8}
-.chat :focus-visible{outline-color:var(--on-grass)}
-</style>
-<section class="chat" aria-labelledby="chat-title">
-  <div class="wrap">
-    <h2 id="chat-title">설치했으면 평생 이용 코드 받아가세요</h2>
-    <p>막히면 바로 도와드려요. 숏폼 대신 산책 인증 챌린지도 같이 해요.</p>
-    <a class="chat-go" href="https://open.kakao.com/o/gMOJiPZi" target="_blank" rel="noopener">오픈채팅 들어가기</a>
-    <small>답장은 보통 몇 시간 안에 와요. Gmail은 방장 1:1로만 <span class="nb">보내 주세요.</span></small>
-  </div>
-</section>
-
-<style>
+footer{border-top:1px solid var(--line)}
 footer .wrap{padding-top:22px;padding-bottom:32px;display:grid;gap:14px;font-size:14px;color:var(--muted)}
 .more{display:flex;flex-wrap:wrap;gap:6px 22px;font-size:15px}
 .more a{color:var(--ink);text-underline-offset:4px}
