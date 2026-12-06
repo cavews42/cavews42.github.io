@@ -29,7 +29,7 @@
 :root{
   --ground:#F5F9F4;--surface:#FFFFFF;--ink:#17301F;--muted:#4D6455;--line:#D8E6DA;
   --sky-band:#E2F2FB;--sky:#CFEAF7;--sun:#FFD45C;--grass:#2A7F3F;--grass-deep:#216A33;
-  --on-grass:#FBF7E6;--accent-text:#24713A;--warn-bg:#FFF4D1;--warn-line:#F2C94C;--warn-ink:#6B4B00;
+  --on-grass:#FBF7E6;--accent-text:#24713A;--warn-bg:#FFF4D1;--warn-line:#EBC65A;--warn-ink:#6B4B00;--warn-head:#F6DD8E;
   --font-display:"Jua","Gowun Dodum","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
   --font-body:"Gowun Dodum","Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;
 }
@@ -37,14 +37,14 @@
   :root:not([data-theme="light"]){
     --ground:#0F1914;--surface:#15241C;--ink:#E5EFE7;--muted:#A3B8A9;--line:#26392D;
     --sky-band:#0F1F2C;--sky:#18304A;--sun:#F1E3A4;--grass:#2E7A45;--grass-deep:#245F36;
-    --on-grass:#F6F2DE;--accent-text:#82CF9A;--warn-bg:#2B2410;--warn-line:#6B5517;--warn-ink:#F1D77A;
+    --on-grass:#F6F2DE;--accent-text:#82CF9A;--warn-bg:#2B2410;--warn-line:#6B5517;--warn-ink:#F1D77A;--warn-head:#463812;
     color-scheme:dark;
   }
 }
 :root[data-theme="dark"]{
   --ground:#0F1914;--surface:#15241C;--ink:#E5EFE7;--muted:#A3B8A9;--line:#26392D;
   --sky-band:#0F1F2C;--sky:#18304A;--sun:#F1E3A4;--grass:#2E7A45;--grass-deep:#245F36;
-  --on-grass:#F6F2DE;--accent-text:#82CF9A;--warn-bg:#2B2410;--warn-line:#6B5517;--warn-ink:#F1D77A;
+  --on-grass:#F6F2DE;--accent-text:#82CF9A;--warn-bg:#2B2410;--warn-line:#6B5517;--warn-ink:#F1D77A;--warn-head:#463812;
   color-scheme:dark;
 }
 *{box-sizing:border-box;min-width:0}
@@ -93,10 +93,12 @@ main h1{font-size:clamp(28px,7vw,34px);margin-bottom:10px}
 .txt{flex:1;display:grid;gap:8px}
 .txt h2{font-size:20px}
 .txt p{font-size:15px;color:var(--muted)}
+.txt .ln{display:block}
+.nb{white-space:nowrap}
 .go{display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 16px;border-radius:999px;border:2px solid var(--ink);color:var(--ink);text-decoration:none;font-family:var(--font-display);font-size:17px;background:var(--surface)}
 .go:hover{background:var(--sky-band)}
 .go svg{width:16px;height:16px;flex:none}
-.shot{flex:none;width:112px;height:112px;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;cursor:zoom-in}
+.shot{flex:none;width:100px;height:100px;padding:0;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#fff;cursor:zoom-in}
 .shot img{display:block;width:100%;height:100%;object-fit:cover}
 @media (min-width:480px){.shot{width:132px;height:132px}}
 </style>
@@ -108,7 +110,7 @@ main h1{font-size:clamp(28px,7vw,34px);margin-bottom:10px}
         <span class="num">1</span>
         <div class="txt">
           <h2>플레이스토어 계정 확인</h2>
-          <p>오른쪽 위 동그라미를 눌러 Gmail을 확인해요. 아래 2, 3번도 이 계정으로 해 주세요.</p>
+          <p><span class="ln">오른쪽 위 Gmail 확인</span> <span class="ln"><span class="nb">2, 3번</span>도 이 계정으로</span></p>
         </div>
         <button class="shot" type="button" data-full="img/step1-account.jpg" aria-label="1번 화면 크게 보기"><img src="img/step1-account.jpg" alt="플레이스토어 앱 오른쪽 위 프로필 동그라미에 표시한 화면" width="420" height="420"></button>
       </li>
@@ -139,44 +141,53 @@ main h1{font-size:clamp(28px,7vw,34px);margin-bottom:10px}
     </ol>
 
 <style>
-.warn{margin-top:8px;background:var(--warn-bg);border:1.5px solid var(--warn-line);border-radius:18px;padding:16px;scroll-margin-top:16px}
-.warn-head{display:flex;align-items:center;gap:14px;margin-bottom:12px}
-.warn .shot{width:96px;height:96px}
-.warn h2{font-size:22px;color:var(--warn-ink)}
-.warn ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:16px}
-.warn li{display:flex;gap:10px;align-items:flex-start}
-.warn li::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--warn-ink);margin-top:.6em}
+.warn{margin-top:8px;scroll-margin-top:16px}
+.warn-head{display:flex;align-items:center;gap:10px;background:var(--warn-head);color:var(--warn-ink);border:1.5px solid var(--warn-line);border-bottom:0;border-radius:10px 10px 0 0;padding:10px 14px}
+.warn-head svg{flex:none;width:22px;height:20px}
+.warn h2{font-size:21px}
+.warn-body{display:flex;gap:14px;align-items:flex-start;background:var(--warn-bg);border:1.5px solid var(--warn-line);border-top:0;border-radius:0 0 10px 10px;padding:14px}
+.warn .shot{width:84px;height:84px}
+.warn ul{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:15px;flex:1}
+.warn li{display:flex;gap:9px;align-items:flex-start}
+.warn li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:var(--warn-ink);margin-top:.62em}
 </style>
     <section class="warn" id="troubleshoot" aria-labelledby="warn-title">
       <div class="warn-head">
-        <button class="shot" type="button" data-full="img/not-available.jpg" aria-label="App not available 화면 크게 보기"><img src="img/not-available.jpg" alt="App not available 화면" width="420" height="420" loading="lazy"></button>
+        <svg viewBox="0 0 22 20" aria-hidden="true"><path d="M11 1.5 L20.5 18.5 H1.5 Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M11 8 V12 M11 15 V15.1" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
         <h2 id="warn-title">이 화면이 떴나요?</h2>
       </div>
-      <ul>
-        <li>2, 3번 화면 오른쪽 위 동그라미가 플레이스토어와 같은 Gmail인지</li>
-        <li>3번 파란 버튼을 눌렀는지</li>
-        <li>방금 눌렀다면 몇 분 뒤 다시 열기</li>
-      </ul>
+      <div class="warn-body">
+        <button class="shot" type="button" data-full="img/not-available.jpg" aria-label="App not available 화면 크게 보기"><img src="img/not-available.jpg" alt="App not available 화면" width="420" height="420" loading="lazy"></button>
+        <ul>
+          <li>2, 3번과 플레이스토어가 같은 Gmail인지</li>
+          <li>3번 파란 버튼을 눌렀는지</li>
+          <li>방금 눌렀다면 몇 분 뒤 다시 열기</li>
+        </ul>
+      </div>
     </section>
 
 <style>
-.chat{margin-top:16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:18px 16px;display:grid;gap:12px}
-.chat h2{font-size:22px}
-.chat ul{margin:0;padding:0;list-style:none;display:grid;gap:8px;font-size:16px}
-.chat li{display:flex;gap:10px;align-items:center}
-.chat li svg{flex:none;width:22px;height:22px;color:var(--accent-text)}
+.chat{margin-top:22px;display:grid;gap:12px}
+.talk{display:flex;gap:10px;align-items:flex-end}
+.talk .face{flex:none;width:40px;height:40px;border-radius:12px;overflow:hidden}
+.talk .face .bg{fill:var(--sky)}.talk .face .sun{fill:var(--sun)}.talk .face .land{fill:var(--grass)}
+.bubble{flex:1;background:var(--surface);border:1px solid var(--line);border-radius:18px 18px 18px 4px;padding:14px 16px}
+.bubble h2{font-size:20px}
+.bubble p{margin-top:6px;font-size:15px;color:var(--muted)}
 .btn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:52px;padding:0 24px;border-radius:999px;font-family:var(--font-display);font-size:19px;text-decoration:none;background:var(--grass);color:var(--on-grass)}
 .btn:hover{background:var(--grass-deep)}
 .chat small{font-size:14px;color:var(--muted);text-align:center}
 </style>
     <section class="chat" aria-labelledby="chat-title">
-      <h2 id="chat-title">설치했으면 평생 이용 코드 받아가세요</h2>
-      <ul>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M10 9.5a2 2 0 1 1 2.8 1.8c-.5.3-.8.7-.8 1.2"/><path d="M12 14.2v.1"/></svg>막히면 바로 도와드려요</li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="13" cy="4.5" r="1.8"/><path d="M10 21l2.5-6 2.5 2v4M8 12l3-4 3 2 3 1M12.5 15l-1-4"/></svg>숏폼 대신 산책 인증 챌린지도 같이</li>
-      </ul>
+      <div class="talk">
+        <svg class="face" viewBox="0 0 1024 1024" aria-hidden="true"><rect class="bg" width="1024" height="1024"/><circle class="sun" cx="512" cy="690" r="270"/><g class="land"><path d="M346 820 L346 420 C346 360 330 310 304 272 C364 300 466 352 466 440 L466 820 Z"/><path d="M678 820 L678 400 C678 340 694 286 722 246 C662 278 558 334 558 420 L558 820 Z"/><path d="M-10 1034 L-10 800 C160 712 864 712 1034 800 L1034 1034 Z"/></g></svg>
+        <div class="bubble">
+          <h2 id="chat-title">설치했으면 평생 이용 코드 받아가세요</h2>
+          <p>막히면 바로 도와드려요. 숏폼 대신 산책 인증 챌린지도 같이 해요.</p>
+        </div>
+      </div>
       <a class="btn" href="https://open.kakao.com/o/gMOJiPZi" target="_blank" rel="noopener">오픈채팅 들어가기</a>
-      <small>답장은 보통 몇 시간 안에 와요. Gmail은 방장 1:1로만 보내 주세요.</small>
+      <small>답장은 보통 몇 시간 안에 와요.<br>Gmail은 방장 1:1로만 보내 주세요.</small>
     </section>
 
 <style>
