@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>스크롤 멈춰 · 인스타 릴스·유튜브 쇼츠 차단 앱</title>
-<meta name="description" content="인스타는 그대로, 릴스만 멈춰. DM도 알림도 그대로 두고 릴스·쇼츠로 빠지는 길만 막는 안드로이드 앱이에요. 광고도, 수집도 없어요.">
+<title>스크롤 멈춰 | 인스타 릴스, 유튜브 쇼츠 차단 앱</title>
+<meta name="description" content="인스타는 그대로, 릴스만 멈춰. DM도 알림도 그대로 두고 릴스와 쇼츠로 빠지는 길만 막는 안드로이드 앱이에요. 광고도, 수집도 없어요.">
 <link rel="canonical" href="https://cavews42.github.io/">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#E2F2FB" media="(prefers-color-scheme: light)">
@@ -16,8 +16,8 @@
 <meta property="og:site_name" content="스크롤 멈춰">
 <meta property="og:locale" content="ko_KR">
 <meta property="og:url" content="https://cavews42.github.io/">
-<meta property="og:title" content="스크롤 멈춰 · 인스타는 그대로, 릴스만 멈춰">
-<meta property="og:description" content="인스타는 그대로, 릴스만 멈춰. DM도 알림도 그대로 두고 릴스·쇼츠로 빠지는 길만 막는 안드로이드 앱이에요. 광고도, 수집도 없어요.">
+<meta property="og:title" content="스크롤 멈춰 | 인스타는 그대로, 릴스만 멈춰">
+<meta property="og:description" content="인스타는 그대로, 릴스만 멈춰. DM도 알림도 그대로 두고 릴스와 쇼츠로 빠지는 길만 막는 안드로이드 앱이에요. 광고도, 수집도 없어요.">
 <meta property="og:image" content="https://cavews42.github.io/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -26,8 +26,8 @@
 <meta name="google-site-verification" content="Ua1UatbLOQ5GFODdkcVBsd56P9KZ4tNLv1p9PoUNXvo">
 <meta name="naver-site-verification" content="8fc58d5713d95f8c521fd6aa5714b9f1ba02b4c3">
 <style>
-@font-face{font-family:"Jua";src:url("fonts/jua-subset.woff2?v=1130b") format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Gowun Dodum";src:url("fonts/gowun-dodum-subset.woff2?v=1130b") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Jua";src:url("fonts/jua-subset.woff2?v=1206") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"Gowun Dodum";src:url("fonts/gowun-dodum-subset.woff2?v=1206") format("woff2");font-weight:400;font-style:normal;font-display:swap}
 
 :root{
   --ground:#F5F9F4;
@@ -77,6 +77,7 @@
 
 *{box-sizing:border-box}
 body{
+  margin:0;
   background:var(--ground);
   color:var(--ink);
   font-family:var(--font-body);
@@ -117,13 +118,6 @@ a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(-
 .hero-lead{font-size:clamp(17px, 2.1vw, 20px);color:var(--muted);max-width:30em}
 .hero-actions{display:flex;flex-wrap:wrap;gap:12px}
 .hero-note{font-size:15px;color:var(--muted)}
-.join-steps{margin-top:18px;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:16px 18px;max-width:30em}
-.join-steps-title{margin:0 0 8px;font-size:14px;font-weight:700;color:var(--accent-text)}
-.join-steps ol{margin:0;padding:0;list-style:none;counter-reset:js;display:grid;gap:6px}
-.join-steps li{counter-increment:js;display:flex;align-items:center;gap:10px;font-size:15px}
-.join-steps li::before{content:counter(js);flex:none;width:24px;height:24px;border-radius:50%;background:var(--grass);color:var(--on-grass);font-size:13px;font-weight:700;display:flex;align-items:center;justify-content:center}
-.join-steps-help{margin:10px 0 0;font-size:14px;color:var(--muted)}
-.join-steps-help a{color:var(--accent-text);font-weight:700}
 .icon-scene{width:min(400px, 100%);justify-self:center;filter:drop-shadow(0 18px 30px rgba(25,70,45,.18))}
 .icon-scene .bg{fill:var(--sky)}
 .icon-scene .sun{fill:var(--sun);animation:rise 1.8s cubic-bezier(.2,.8,.2,1) both}
@@ -387,10 +381,10 @@ footer a{color:var(--on-grass)}
    },
    {
     "@type": "Question",
-    "name": "릴스·쇼츠를 완전히 막을 수도 있나요?",
+    "name": "릴스와 쇼츠를 완전히 막을 수도 있나요?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "네, 규칙에서 '완전 차단'을 고르면 DM이나 검색에서 연 릴스·쇼츠까지 바로 닫아요. 밤 시간처럼 정해둔 시간대에만 완전 차단할 수도 있어요. 둘 다 무료예요."
+     "text": "네, 규칙에서 '완전 차단'을 고르면 DM이나 검색에서 연 릴스와 쇼츠까지 바로 닫아요. 밤 시간처럼 정해둔 시간대에만 완전 차단할 수도 있어요. 둘 다 무료예요."
     }
    },
    {
@@ -398,7 +392,7 @@ footer a{color:var(--on-grass)}
     "name": "하루에 조금은 보고 싶어요.",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "타이머를 켜면 하루 한도까지는 자유롭게 볼 수 있어요. 다 쓰면 설정한 차단 정도(하나만 보기나 완전 차단)로 바뀌어요. 무료는 하루 15~20분, Pro는 5~120분까지 정할 수 있어요."
+     "text": "타이머를 켜면 하루 자유 시간 동안은 마음껏 볼 수 있어요. 다 쓰면 설정한 차단 정도(하나만 보기나 완전 차단)로 바뀌어요. 자유 시간은 무료는 하루 15~20분, Pro는 5~120분까지 정할 수 있어요."
     }
    },
    {
@@ -430,7 +424,7 @@ footer a{color:var(--on-grass)}
     "name": "접근성 권한은 왜 필요한가요?",
     "acceptedAnswer": {
      "@type": "Answer",
-     "text": "릴스·쇼츠 탭을 찾아서 가리는 데 필요해요. 켜기 전에 무엇을 읽고 어떻게 처리하는지 앱에서 먼저 안내하고, 폰 설정에서 언제든 끌 수 있어요."
+     "text": "릴스 탭과 쇼츠 탭을 찾아서 가리는 데 필요해요. 켜기 전에 무엇을 읽고 어떻게 처리하는지 앱에서 먼저 안내하고, 폰 설정에서 언제든 끌 수 있어요."
     }
    },
    {
@@ -461,19 +455,9 @@ footer a{color:var(--on-grass)}
       <h1>인스타는 그대로,<br>릴스만 멈춰.</h1>
       <p class="hero-lead">DM도, 알림도, 친구 게시물도 그대로 둬요. 릴스와 쇼츠로 빠지는 길만 조용히 치워두는 안드로이드 앱이에요. 광고도, 수집도 없어요.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="https://forms.gle/VXKm3EpeSf1dC9kNA" target="_blank" rel="noopener">테스터 신청하기</a>
         <a class="btn btn-quiet" href="#demo">어떻게 막는지 보기</a>
       </div>
-      <p class="hero-note">안드로이드 전용이에요. 정식 출시 전에 2주 정도 비공개 테스트를 함께할 분을 찾고 있어요.</p>
-      <div class="join-steps">
-        <p class="join-steps-title">신청 후 순서</p>
-        <ol>
-          <li><span><b>신청서 제출</b> 후 나오는 링크로</span></li>
-          <li><span><b>테스터 그룹 가입</b> (꼭 먼저)</span></li>
-          <li><span><b>테스터 되기</b> 누르고 설치</span></li>
-        </ol>
-        <p class="join-steps-help">&ldquo;App not available&rdquo;이 뜨면 그룹 가입을 먼저 해 주세요. 막히면 <a href="https://open.kakao.com/o/gMOJiPZi" target="_blank" rel="noopener">오픈채팅방</a>에서 물어보세요.</p>
-      </div>
+      <p class="hero-note">안드로이드 전용이에요. 지금은 비공개 테스트 중이고, <a href="#join">참여 방법</a>은 맨 아래에 있어요.</p>
     </div>
     <svg class="icon-scene" viewBox="0 0 1024 1024" role="img" aria-label="해 뜨는 언덕 위에 일시정지 기호처럼 선 잔디 두 잎">
       <defs><clipPath id="iconclip"><rect width="1024" height="1024" rx="232"/></clipPath></defs>
@@ -525,7 +509,7 @@ footer a{color:var(--on-grass)}
             <div class="slot"><svg viewBox="0 0 24 24"><path d="M21 4 L10 13.5"/><path d="M21 4 L14.5 20 L10 13.5 L3.5 9.5 Z"/></svg></div>
             <div class="slot"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="4"/><path d="M4.5 20.5 C5.5 16 8.5 14 12 14 C15.5 14 18.5 16 19.5 20.5"/></svg></div>
           </div>
-          <div class="nothing">눌러도 반응 없음</div>
+          <div class="nothing">눌러도 안 들어가요</div>
           <div class="viewer">
             <div class="track">
               <div class="clip clip-a"><svg viewBox="0 0 24 24"><path d="M8 5 L19 12 L8 19 Z"/></svg><b>친구가 보낸 릴스</b><small>이건 볼 수 있어요</small></div>
@@ -536,10 +520,10 @@ footer a{color:var(--on-grass)}
           </div>
         </div>
       </div>
-      <p class="sr-only">휴대폰 화면 예시: 릴스 탭이 풍선처럼 터지며 사라지고, 빈자리를 눌러도 반응이 없어요. 친구가 보낸 릴스를 보다가 다음으로 넘기면 처음 릴스로 돌아오고 안내가 떠요.</p>
+      <p class="sr-only">휴대폰 화면 예시: 릴스 탭이 풍선처럼 터지며 사라지고, 빈자리를 눌러도 들어가지 않아요. 친구가 보낸 릴스를 보다가 다음으로 넘기면 처음 릴스로 돌아오고 안내가 떠요.</p>
       <ol class="steps" id="steps">
         <li data-step="1" class="on"><div><h3>탭이 풍선처럼 터지며 사라져요</h3><p>인스타 릴스 탭, 유튜브 쇼츠 탭이 홈 화면에서 비켜나요.</p></div></li>
-        <li data-step="2" class="on"><div><h3>빈자리를 눌러도 아무 일 없어요</h3><p>실수로 눌러도 숏폼으로 들어가지 않아요.</p></div></li>
+        <li data-step="2" class="on"><div><h3>빈자리를 눌러도 들어가지 않아요</h3><p>실수로 눌러도 숏폼으로 들어가지 않아요.</p></div></li>
         <li data-step="3" class="on"><div><h3>보낸 건 보고, 다음은 안 넘어가요</h3><p>친구가 보낸 릴스는 볼 수 있어요. 다음 영상으로 넘기면 제자리로 돌아와요.</p></div></li>
       </ol>
     </div>
@@ -551,16 +535,16 @@ footer a{color:var(--on-grass)}
     <h2 id="diff-title">다른 차단 앱과 달라요</h2>
     <div class="diffs">
       <div class="diff">
-        <div class="diff-art" aria-hidden="true"><svg viewBox="0 0 38 38"><path d="M19 4 L31 9 V18 C31 26 26 31 19 34 C12 31 7 26 7 18 V9 Z" fill="none" stroke="var(--grass)" stroke-width="2.6" stroke-linejoin="round"/><path d="M13 19 L17.5 23.5 L25 15" fill="none" stroke="var(--grass)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div><h3>광고도, 수집도 없어요</h3><p>로그인도, 분석 도구도 넣지 않았어요. 화면 내용은 저장하거나 보내지 않고 폰 안에서만 처리해요.</p></div>
+        <div class="diff-art" aria-hidden="true"><svg viewBox="0 0 38 38"><path d="M29 13 A11 11 0 1 0 30 22" fill="none" stroke="var(--grass)" stroke-width="2.6" stroke-linecap="round"/><path d="M30 6 V13 H23" fill="none" stroke="var(--grass)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="19" cy="19" r="4" fill="var(--sun)"/></svg></div>
+        <div><h3>화면이 바뀌어도 금방 맞춰요</h3><p>인스타와 유튜브는 화면을 자주 바꿔요. 바뀐 화면에 맞추는 동안에도 릴스는 그대로 막혀 있고, 대부분은 앱 업데이트 없이 다시 맞춰져요.</p></div>
       </div>
       <div class="diff">
         <div class="diff-art" aria-hidden="true"><svg viewBox="0 0 38 38"><rect x="10" y="4" width="18" height="14" rx="4" fill="var(--grass)"/><rect x="10" y="21" width="18" height="13" rx="4" fill="none" stroke="var(--grass)" stroke-width="2.6" stroke-dasharray="4 3"/><path d="M33 26 C33 18 31 14 28 11" fill="none" stroke="var(--grass)" stroke-width="2.6" stroke-linecap="round"/><path d="M24 11 L28 11 L28 15" fill="none" stroke="var(--grass)" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
-        <div><h3>하나는 열어두고, 본 시간은 보여줘요</h3><p>친구가 DM으로 보낸 릴스나 탐색에서 연 영상은 볼 수 있고, 다음 영상으로 넘기는 순간만 막아요. 다 막아버리지 않으니 끄지 않고 계속 쓰게 되고, 하루에 얼마나 봤는지가 숫자로 남아요. 최근 7일 기록은 무료로 볼 수 있어요.</p></div>
+        <div><h3>하나는 열어두고, 본 시간은 보여줘요</h3><p>다 막아버리지 않으니 끄지 않고 계속 쓰게 돼요. 하루에 얼마나 봤는지도 숫자로 남고, 최근 7일 기록은 무료로 볼 수 있어요.</p></div>
       </div>
       <div class="diff">
         <div class="diff-art" aria-hidden="true"><svg viewBox="0 0 38 38"><circle cx="19" cy="17" r="11" fill="var(--sun)"/><path d="M19 28 C18 31 19 33 21 35" fill="none" stroke="var(--grass)" stroke-width="2.4" stroke-linecap="round"/><path d="M14 13 C15.5 11.5 17 11 18.5 11.2" fill="none" stroke="var(--on-grass)" stroke-width="2.4" stroke-linecap="round"/></svg></div>
-        <div><h3>벌주지 않아요</h3><p>한도를 넘어도 경고 화면을 띄우지 않아요. 기본은 하나만 보기로 바뀌어서, 친구가 보낸 영상은 계속 볼 수 있어요. 언제든 바로 끌 수 있고, 스스로 묶어두고 싶은 날엔 도전 모드를 켜면 돼요.</p></div>
+        <div><h3>벌주지 않아요</h3><p>자유 시간을 다 써도 하나만 보기로 바뀔 뿐이라, 친구가 보낸 영상은 계속 볼 수 있어요. 언제든 바로 끌 수 있고, 스스로 묶어두고 싶은 날엔 도전 모드를 켜면 돼요.</p></div>
       </div>
       <div class="diff">
         <div class="diff-art" aria-hidden="true"><svg viewBox="0 0 38 38"><rect x="9" y="3" width="20" height="32" rx="5" fill="none" stroke="var(--grass)" stroke-width="2.6"/><circle cx="25" cy="8" r="5" fill="var(--sun)"/><path d="M14 27 h10" stroke="var(--grass)" stroke-width="2.6" stroke-linecap="round"/></svg></div>
@@ -573,12 +557,12 @@ footer a{color:var(--on-grass)}
 <section class="section" aria-labelledby="privacy-title">
   <div class="wrap">
     <h2 id="privacy-title">접근성 권한, 이렇게만 써요</h2>
-    <p class="section-lead">릴스·쇼츠 탭을 가리려면 그 탭이 화면 어디에 있는지 알아야 해요. 그래서 안드로이드의 접근성 권한이 필요해요.</p>
+    <p class="section-lead">릴스 탭과 쇼츠 탭을 가리려면 그 탭이 화면 어디에 있는지 알아야 해요. 그래서 안드로이드의 접근성 권한이 필요해요.</p>
     <div class="privacy">
       <div class="pcol">
         <h3>확인하는 것</h3>
         <ul class="plist">
-          <li><svg class="mark mark-yes" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11"/><path d="M6.5 11.5 L9.5 14.5 L15.5 8"/></svg><span>인스타그램과 유튜브 화면에서 릴스·쇼츠 탭의 이름과 위치</span></li>
+          <li><svg class="mark mark-yes" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11"/><path d="M6.5 11.5 L9.5 14.5 L15.5 8"/></svg><span>인스타그램과 유튜브 화면에서 릴스 탭과 쇼츠 탭의 이름과 위치</span></li>
           <li><svg class="mark mark-yes" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11"/><path d="M6.5 11.5 L9.5 14.5 L15.5 8"/></svg><span>지금 열려 있는 앱이 인스타그램이나 유튜브인지</span></li>
           <li><svg class="mark mark-yes" viewBox="0 0 22 22" aria-hidden="true"><circle cx="11" cy="11" r="11"/><path d="M6.5 11.5 L9.5 14.5 L15.5 8"/></svg><span>숏폼을 본 시간 (폰 안에만 기록해요)</span></li>
         </ul>
@@ -592,7 +576,7 @@ footer a{color:var(--on-grass)}
         </ul>
       </div>
     </div>
-    <p class="privacy-note">인터넷이 없어도 동작해요. 인스타·유튜브가 바뀌었을 때 차단 규칙을 받아오는 것과 Google Play 결제만 예외예요. 자세한 내용은 <a href="https://cavews42.github.io/idontwannascroll-rules/privacy/" target="_blank" rel="noopener">개인정보처리방침</a>에 있어요.</p>
+    <p class="privacy-note">인터넷이 없어도 동작해요. 인스타나 유튜브가 바뀌었을 때 차단 규칙을 받아오는 것과 Google Play 결제만 예외예요. 자세한 내용은 <a href="https://cavews42.github.io/idontwannascroll-rules/privacy/" target="_blank" rel="noopener">개인정보처리방침</a>에 있어요.</p>
   </div>
 </section>
 
@@ -609,13 +593,13 @@ footer a{color:var(--on-grass)}
           <label for="mins">하루에 숏폼 보는 시간</label>
           <div class="field-row"><input type="range" id="mins" min="5" max="240" step="5" value="60"><output id="mins-out" for="mins">1시간</output></div>
         </div>
-        <p class="calc-foot">통계청 2024년 생명표의 기대수명 83.7세를 기준으로 계산해요. 입력한 나이와 시간은 이 페이지 안에서만 계산하고, 어디에도 보내거나 저장하지 않아요.</p>
+        <p class="calc-foot">통계청 2024년 생명표의 기대수명 83.7세, 자는 시간을 제외한 하루 16시간을 기준으로 계산해요. 입력한 나이와 시간은 이 페이지 안에서만 계산하고, 어디에도 보내거나 저장하지 않아요.</p>
       </form>
       <div class="calc-result">
         <p class="sr-only" aria-live="polite" id="calc-live"></p>
         <div class="calc-head">
           <p id="lead">지금 속도라면 평생</p>
-          <p class="big" id="total">약 2년 87일</p>
+          <p class="big" id="total">약 3년 130일</p>
         </div>
         <figure class="life">
           <canvas id="life" role="img" aria-label="점 하나가 1년인 인생 그림"></canvas>
@@ -633,7 +617,7 @@ footer a{color:var(--on-grass)}
           <button type="button" id="seg-now" aria-pressed="true">지금 속도</button>
           <button type="button" id="seg-15" aria-pressed="false">하루 15분이면</button>
         </div>
-        <p class="give" id="saved">하루 15분으로 줄이면 약 1년 248일을 돌려받아요.</p>
+        <p class="give" id="saved">하루 15분으로 줄이면 약 2년 189일을 돌려받아요.</p>
       </div>
     </div>
   </div>
@@ -648,7 +632,7 @@ footer a{color:var(--on-grass)}
         <ul>
           <li>인스타 릴스 탭, 유튜브 쇼츠 탭 숨기기</li>
           <li>하나만 보기 (보낸 영상 하나는 볼 수 있어요) 또는 완전 차단</li>
-          <li>하루 15~20분 타이머 (다 쓰면 설정한 차단 정도로)</li>
+          <li>하루 자유 시간 15~20분 (다 쓰면 설정한 차단 정도로)</li>
           <li>시간대 1개 (예: 밤 11시~아침 7시는 완전 차단)</li>
           <li>오늘 숏폼 본 시간과 앱별 비율</li>
           <li>최근 7일 기록과 지난주 비교</li>
@@ -658,7 +642,7 @@ footer a{color:var(--on-grass)}
       <div class="plan pro">
         <h3>Pro</h3>
         <ul>
-          <li>하루 한도를 5분부터 120분까지 (30분까지는 1분 단위)</li>
+          <li>하루 자유 시간 5분부터 120분까지 (30분까지는 1분 단위)</li>
           <li>시간대 여러 개, 요일 골라서 적용</li>
           <li>요일마다 다른 규칙, 도전 모드</li>
           <li>월간 기록</li>
@@ -691,12 +675,12 @@ footer a{color:var(--on-grass)}
         <p>볼 수 있어요. DM으로 받은 릴스나 검색에서 연 영상은 처음 연 하나는 보고, 다음 영상으로 넘기는 순간만 막아요.</p>
       </details>
       <details class="faq-item">
-        <summary><h3>릴스·쇼츠를 완전히 막을 수도 있나요?</h3></summary>
-        <p>네, 규칙에서 '완전 차단'을 고르면 DM이나 검색에서 연 릴스·쇼츠까지 바로 닫아요. 밤 시간처럼 정해둔 시간대에만 완전 차단할 수도 있어요. 둘 다 무료예요.</p>
+        <summary><h3>릴스와 쇼츠를 완전히 막을 수도 있나요?</h3></summary>
+        <p>네, 규칙에서 '완전 차단'을 고르면 DM이나 검색에서 연 릴스와 쇼츠까지 바로 닫아요. 밤 시간처럼 정해둔 시간대에만 완전 차단할 수도 있어요. 둘 다 무료예요.</p>
       </details>
       <details class="faq-item">
         <summary><h3>하루에 조금은 보고 싶어요.</h3></summary>
-        <p>타이머를 켜면 하루 한도까지는 자유롭게 볼 수 있어요. 다 쓰면 설정한 차단 정도(하나만 보기나 완전 차단)로 바뀌어요. 무료는 하루 15~20분, Pro는 5~120분까지 정할 수 있어요.</p>
+        <p>타이머를 켜면 하루 자유 시간 동안은 마음껏 볼 수 있어요. 다 쓰면 설정한 차단 정도(하나만 보기나 완전 차단)로 바뀌어요. 자유 시간은 무료는 하루 15~20분, Pro는 5~120분까지 정할 수 있어요.</p>
       </details>
       <details class="faq-item">
         <summary><h3>밤에만 막을 수 있나요?</h3></summary>
@@ -712,7 +696,7 @@ footer a{color:var(--on-grass)}
       </details>
       <details class="faq-item">
         <summary><h3>접근성 권한은 왜 필요한가요?</h3></summary>
-        <p>릴스·쇼츠 탭을 찾아서 가리는 데 필요해요. 켜기 전에 무엇을 읽고 어떻게 처리하는지 앱에서 먼저 안내하고, 폰 설정에서 언제든 끌 수 있어요.</p>
+        <p>릴스 탭과 쇼츠 탭을 찾아서 가리는 데 필요해요. 켜기 전에 무엇을 읽고 어떻게 처리하는지 앱에서 먼저 안내하고, 폰 설정에서 언제든 끌 수 있어요.</p>
       </details>
       <details class="faq-item">
         <summary><h3>무료로 쓸 수 있나요?</h3></summary>
@@ -726,15 +710,15 @@ footer a{color:var(--on-grass)}
   </div>
 </section>
 
-<section class="closing" aria-labelledby="join-title">
+<section class="closing" id="join" aria-labelledby="join-title">
   <div class="wrap">
     <h2 id="join-title">2주 비공개 테스트에 함께해 주세요</h2>
-    <p>안드로이드 폰으로 인스타나 유튜브를 쓰는 분이면 누구나 신청할 수 있어요. 테스트 종료 안내까지 함께해 주신 분께 정식 출시 후 평생 이용권(29,900원 상당)을 드려요. 테스트 중에 따로 결제할 필요는 없어요.</p>
-    <a class="btn btn-primary" href="https://forms.gle/VXKm3EpeSf1dC9kNA" target="_blank" rel="noopener">테스터 신청하기</a>
-    <small>신청은 구글 폼으로 받고, 제출하면 바로 설치 방법이 나와요. 적어 주신 이메일은 테스트 안내와 이용권 발송에만 써요. 궁금한 점은 <a href="https://open.kakao.com/o/gMOJiPZi" target="_blank" rel="noopener">오픈채팅방</a>에서 편하게 물어보세요.</small>
+    <p>안드로이드 폰으로 인스타나 유튜브를 쓰는 분이면 누구나 참여할 수 있어요. 설치하고 테스터가 되면 평생 이용권(29,900원 상당) 코드를 바로 드려요. 테스트 중에 따로 결제할 필요는 없어요.</p>
+    <a class="btn btn-primary" href="join/">테스트 참여하기</a>
+    <small>설치는 3분이면 끝나요. 이용권 코드는 <a href="https://open.kakao.com/o/gMOJiPZi" target="_blank" rel="noopener">오픈채팅방</a>에서 방장 1:1로 드리고, 궁금한 점도 거기서 편하게 물어보세요.</small>
     <div class="ios-ask">
       <h3>아이폰을 쓰시나요?</h3>
-      <p>아이폰은 다른 앱 화면 안의 릴스 탭만 골라 가리는 기능을 애플이 허용하지 않아서, 지금 방식 그대로는 만들 수 없어요. 아이폰 버전을 원하시면 눌러 주세요. 기다리는 분이 많으면 아이폰에 맞는 방식으로 만들어 볼게요.</p>
+      <p>아이폰 버전을 원하시면 눌러 주세요. 기다리는 분이 많으면 아이폰에 맞는 방식으로 만들어 볼게요.</p>
       <a class="btn btn-quiet" href="https://docs.google.com/forms/d/e/1FAIpQLScMD_sskK_kOzni8Qrj05TL1KyoZkL7di9ivFjmu3Vv_7CUDg/viewform?usp=pp_url&amp;entry.1055540812=%EB%84%A4,+%EC%9B%90%ED%95%B4%EC%9A%94!" target="_blank" rel="noopener">아이폰 버전 원해요</a>
       <small>구글 폼이 열리면 제출만 누르면 돼요. 이메일 같은 정보는 받지 않아요.</small>
     </div>
@@ -749,7 +733,7 @@ footer a{color:var(--on-grass)}
       <span>문의 idontwannascroll@gmail.com</span>
     </div>
     <p>이 페이지는 분석 도구도, 쿠키도 쓰지 않아요.</p>
-    <p>© 2026 케부 · 스크롤 멈춰 (IdontWannaScroll)</p>
+    <p>© 2026 케부, 스크롤 멈춰 (IdontWannaScroll)</p>
   </div>
 </footer>
 
@@ -866,8 +850,8 @@ footer a{color:var(--on-grass)}
     a = Math.min(80, Math.max(10, a));
     var m = parseInt(mins.value, 10);
     var yearsLeft = Math.max(0, LIFE - a);
-    var used = m * yearsLeft * 365 / 1440;              // days
-    var at15 = Math.min(m, 15) * yearsLeft * 365 / 1440;
+    var used = m * yearsLeft * 365 / 960;              // days
+    var at15 = Math.min(m, 15) * yearsLeft * 365 / 960;
     var can15 = m > 15;
     out.textContent = minsLabel(m);
     seg15.disabled = !can15;
