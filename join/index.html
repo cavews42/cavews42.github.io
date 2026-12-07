@@ -56,7 +56,8 @@ a{color:inherit}
 .top .wrap{padding-top:28px;padding-bottom:26px}
 .who{display:flex;align-items:center;gap:10px;font-size:15px;color:var(--muted)}
 .who svg{width:30px;height:30px;border-radius:8px;flex:none}
-.who .nb{white-space:nowrap}
+.who b{font-weight:400;font-family:var(--display);color:var(--ink);margin-right:4px}
+.intro{margin-top:14px;font-size:16px;color:var(--muted);max-width:34em}
 .ico .bg{fill:var(--sky)}.ico .sun{fill:var(--sun)}.ico .land{fill:var(--grass)}
 .top h1{font-size:clamp(38px,11vw,52px);line-height:1.08;margin-top:30px}
 </style>
@@ -64,21 +65,24 @@ a{color:inherit}
   <div class="wrap">
     <p class="who">
       <svg class="ico" viewBox="0 0 1024 1024" aria-hidden="true"><rect class="bg" width="1024" height="1024"/><circle class="sun" cx="512" cy="690" r="270"/><g class="land"><path d="M346 820 L346 420 C346 360 330 310 304 272 C364 300 466 352 466 440 L466 820 Z"/><path d="M678 820 L678 400 C678 340 694 286 722 246 C662 278 558 334 558 420 L558 820 Z"/><path d="M-10 1034 L-10 800 C160 712 864 712 1034 800 L1034 1034 Z"/></g></svg>
-      <span>스크롤 멈춰, 릴스랑 쇼츠만 <span class="nb">골라 막아주는 앱</span></span>
+      <span><b>스크롤 멈춰</b> 비공개 테스트 참여 안내</span>
     </p>
     <h1>3분이면<br>설치돼요</h1>
+    <p class="intro">릴스랑 쇼츠만 골라 막아주는 안드로이드 앱이에요. 국내 개발자가 만들었어요. 광고도, 개인정보 수집도 <span class="nb">일체 없고,</span> 화면 내용과 사용 기록은 <span class="nb">어디로도 보내지 않아요.</span></p>
   </div>
 </header>
 
 <style>
 .steps{list-style:none;margin:0;padding:0;border-bottom:1px solid var(--line)}
-.step{display:grid;grid-template-columns:48px minmax(0,1fr) auto;column-gap:14px;align-items:start;padding:20px 0 22px;border-top:1px solid var(--line)}
+.step{display:grid;grid-template-columns:48px minmax(0,1fr);column-gap:14px;align-items:start;padding:20px 0 22px;border-top:1px solid var(--line)}
+.body{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:flex-start}
+.body>div{flex:1 1 0;min-width:min-content}
 .n{font:48px/.86 var(--display);color:var(--grass)}
 .step h2{font-size:20px;margin:2px 0 8px}
 .step p{font-size:15px;color:var(--muted)}
 .nb{white-space:nowrap}
 .sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.go{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 18px;border:1.5px solid var(--ink);border-radius:6px;text-decoration:none;font:17px/1 var(--display);background:transparent;transition:background .15s}
+.go{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;white-space:nowrap;max-width:100%;border:1.5px solid var(--ink);border-radius:6px;text-decoration:none;font:17px/1 var(--display);background:transparent;transition:background .15s}
 .go:hover{background:var(--surface)}
 .go svg{width:14px;height:14px;flex:none}
 .shot{width:84px;height:84px;padding:0;border:1px solid var(--line);border-radius:4px;overflow:hidden;background:#fff;cursor:zoom-in}
@@ -92,35 +96,43 @@ a{color:inherit}
     <ol class="steps">
       <li class="step">
         <span class="n" aria-hidden="true">1</span>
+<div class="body">
         <div>
           <h2>Play 스토어 계정 확인</h2>
           <p>Play 스토어 오른쪽 위 <span class="nb">Gmail 확인 후</span><br>2번과 3번을 동일한 <span class="nb">계정으로 진행</span></p>
         </div>
         <button class="shot" type="button" data-full="img/step1-account.jpg" aria-label="1번 화면 크게 보기"><img src="img/step1-account.jpg" alt="Play 스토어 앱 오른쪽 위 프로필 동그라미에 표시한 화면" width="420" height="420"></button>
+        </div>
       </li>
       <li class="step">
         <span class="n" aria-hidden="true">2</span>
+<div class="body">
         <div>
           <h2>테스트 그룹 참여하기</h2>
           <a class="go" href="https://groups.google.com/g/scrollstop-testers" target="_blank" rel="noopener">그룹 참여하기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2L7 9"/></svg><span class="sr"> (새 창)</span></a>
         </div>
         <button class="shot" type="button" data-full="img/step2-group.jpg" aria-label="2번 화면 크게 보기"><img src="img/step2-group.jpg" alt="구글 그룹 화면에서 그룹 참여 버튼에 표시한 화면" width="420" height="420" loading="lazy"></button>
+        </div>
       </li>
       <li class="step">
         <span class="n" aria-hidden="true">3</span>
+<div class="body">
         <div>
           <h2>파란 버튼 누르기</h2>
           <a class="go" href="https://play.google.com/apps/testing/com.cavew.noreels" target="_blank" rel="noopener">테스터 되기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2L7 9"/></svg><span class="sr"> (새 창)</span></a>
         </div>
         <button class="shot" type="button" data-full="img/step3-tester.jpg" aria-label="3번 화면 크게 보기"><img src="img/step3-tester.jpg" alt="Become a tester 파란 버튼에 표시한 화면" width="420" height="420" loading="lazy"></button>
+        </div>
       </li>
       <li class="step">
         <span class="n" aria-hidden="true">4</span>
+<div class="body">
         <div>
           <h2>설치</h2>
           <a class="go" href="https://play.google.com/store/apps/details?id=com.cavew.noreels" target="_blank" rel="noopener">설치하러 가기<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M6 3H3v10h10v-3M9 2h5v5M14 2L7 9"/></svg><span class="sr"> (새 창)</span></a>
         </div>
         <button class="shot" type="button" data-full="img/step4-install.jpg" aria-label="4번 화면 크게 보기"><img src="img/step4-install.jpg" alt="Play 스토어 앱 화면의 설치 버튼에 표시한 화면" width="420" height="420" loading="lazy"></button>
+        </div>
       </li>
     </ol>
 
@@ -167,7 +179,7 @@ main .wrap{padding-bottom:34px}
       <div class="talk">
         <svg class="ico" viewBox="0 0 1024 1024" aria-hidden="true"><rect class="bg" width="1024" height="1024"/><circle class="sun" cx="512" cy="690" r="270"/><g class="land"><path d="M346 820 L346 420 C346 360 330 310 304 272 C364 300 466 352 466 440 L466 820 Z"/><path d="M678 820 L678 400 C678 340 694 286 722 246 C662 278 558 334 558 420 L558 820 Z"/><path d="M-10 1034 L-10 800 C160 712 864 712 1034 800 L1034 1034 Z"/></g></svg>
         <div class="bubble">
-          <h2 id="chat-title">앱을 설치했다면 평생 이용권 코드를 무료로 받아가세요</h2>
+          <h2 id="chat-title">앱을 설치했다면 평생 이용권 코드를 받아가세요</h2>
           <p>채팅방에서 "설치했어요"를 보내 주세요. 막히면 바로 도와드려요. 숏폼 대신 산책 인증 챌린지도 같이 해요.</p>
         </div>
       </div>
